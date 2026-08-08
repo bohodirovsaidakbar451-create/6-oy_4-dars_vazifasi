@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ pr.name }} - Batafsil ma'lumot</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(138, 43, 226, 0.15), transparent);
+            animation: moveCircle 20s infinite;
+        }
+
+        @keyframes moveCircle {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(50px, -50px) scale(1.1); }
+            66% { transform: translate(-30px, 30px) scale(0.9); }
+        }
+
+        /* Main container */
+        .container {
+            max-width: 900px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Detail card */
+        .detail-card {
+            background: #1a1a1a;
+            border-radius: 30px;
+            padding: 50px;
+            border: 1px solid #2a2a2a;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Glow effect */
+        .detail-card::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(138, 43, 226, 0.2), transparent);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .detail-card::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 107, 107, 0.15), transparent);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* Back button */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #888;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 30px;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-button:hover {
+            color: #8a2be2;
+            gap: 12px;
+        }
+
+        .back-button i {
+            transition: transform 0.3s;
+        }
+
+        .back-button:hover i {
+            transform: translateX(-3px);
+        }
+
+        /* Product header */
+        .product-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-icon {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            border: 1px solid #2a2a2a;
+            flex-shrink: 0;
+        }
+
+        .product-title-section {
+            flex: 1;
+        }
+
+        .product-category-badge {
+            display: inline-block;
+            background: rgba(138, 43, 226, 0.2);
+            border: 1px solid #8a2be2;
+            padding: 6px 18px;
+            border-radius: 25px;
+            font-size: 12px;
+            color: #b388ff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .product-name {
+            font-size: 42px;
+            font-weight: 900;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #fff, #b388ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Price section */
+        .price-section {
+            background: linear-gradient(135deg, #2a2a2a, #1f1f1f);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #2a2a2a;
+            position: relative;
+            z-index: 1;
+        }
+
+        .price-label {
+            font-size: 14px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+
+        .price-value {
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .price-currency {
+            font-size: 24px;
+            color: #ff6b6b;
+        }
+
+        /* Description section */
+        .description-section {
+            background: #1f1f1f;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid #2a2a2a;
+            position: relative;
+            z-index: 1;
+        }
+
+        .description-title {
+            font-size: 16px;
+            color: #8a2be2;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .description-text {
+            color: #aaa;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-item {
+            background: #1f1f1f;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #2a2a2a;
+            transition: all 0.3s;
+        }
+
+        .feature-item:hover {
+            border-color: #8a2be2;
+            transform: translateY(-3px);
+        }
+
+        .feature-icon {
+            font-size: 24px;
+            color: #8a2be2;
+            margin-bottom: 10px;
+        }
+
+        .feature-label {
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .feature-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            margin-top: 5px;
+        }
+
+        /* Action buttons */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-back {
+            flex: 1;
+            min-width: 200px;
+            padding: 18px 30px;
+            background: #2a2a2a;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+            border: 1px solid #3a3a3a;
+        }
+
+        .btn-back:hover {
+            background: #3a3a3a;
+            border-color: #8a2be2;
+            transform: translateY(-2px);
+        }
+
+        .btn-buy {
+            flex: 1;
+            min-width: 200px;
+            padding: 18px 30px;
+            background: linear-gradient(135deg, #8a2be2, #6a1b9a);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-buy:hover {
+            background: linear-gradient(135deg, #9b4dff, #8a2be2);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(138, 43, 226, 0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .detail-card {
+                padding: 25px;
+            }
+
+            .product-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .product-name {
+                font-size: 32px;
+            }
+
+            .price-section {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .price-value {
+                font-size: 36px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn-back, .btn-buy {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated background -->
+    <div class="bg-animation">
+        <div class="bg-circle" style="width: 400px; height: 400px; top: -10%; right: -5%;"></div>
+        <div class="bg-circle" style="width: 300px; height: 300px; bottom: -10%; left: -5%; animation-delay: -10s;"></div>
+    </div>
+
+    <div class="container">
+        <div class="detail-card">
+            <!-- Back button -->
+            <a href="{% url 'menu' %}" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+                Orqaga qaytish
+            </a>
+
+            <!-- Product header -->
+            <div class="product-header">
+                <div class="product-icon">
+                    🛍️
+                </div>
+                <div class="product-title-section">
+                    <div class="product-category-badge">
+                        <i class="fas fa-tag"></i> Premium mahsulot
+                    </div>
+                    <h1 class="product-name">{{ pr.name }}</h1>
+                </div>
+            </div>
+
+            <!-- Price section -->
+            <div class="price-section">
+                <div>
+                    <div class="price-label">
+                        <i class="fas fa-tag"></i> Mahsulot narxi
+                    </div>
+                    <div style="color: #888; font-size: 14px; margin-top: 5px;">
+                        Barcha soliqlar bilan
+                    </div>
+                </div>
+                <div class="price-value">
+                    <span class="price-currency">$</span>{{ pr.price }}
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="feature-label">Holati</div>
+                    <div class="feature-value" style="color: #4ecdc4;">Mavjud</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="feature-label">Yetkazib berish</div>
+                    <div class="feature-value">Bepul</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="feature-label">Kafolat</div>
+                    <div class="feature-value">1 yil</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                    <div class="feature-label">Qaytarish</div>
+                    <div class="feature-value">14 kun</div>
+                </div>
+            </div>
+
+            <!-- Description section -->
+            {% if pr.description %}
+            <div class="description-section">
+                <div class="description-title">
+                    <i class="fas fa-align-left"></i>
+                    Mahsulot tavsifi
+                </div>
+                <p class="description-text">{{ pr.description }}</p>
+            </div>
+            {% endif %}
+
+            <!-- Action buttons -->
+            <div class="action-buttons">
+                <a href="{% url 'menu' %}" class="btn-back">
+                    <i class="fas fa-arrow-left"></i>
+                    Orqaga qaytish
+                </a>
+                <a href="#" class="btn-buy">
+                    <i class="fas fa-shopping-cart"></i>
+                    Xarid qilish
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
